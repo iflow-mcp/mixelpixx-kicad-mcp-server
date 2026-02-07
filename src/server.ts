@@ -238,6 +238,12 @@ export class KiCADMcpServer {
    * Validate prerequisites before starting the server
    */
   private async validatePrerequisites(pythonExe: string): Promise<boolean> {
+    // Skip validation if environment variable is set (for testing purposes)
+    if (process.env.KICAD_SKIP_VALIDATION === 'true') {
+      logger.warn('Skipping KiCAD prerequisites validation (KICAD_SKIP_VALIDATION=true)');
+      return true;
+    }
+
     const isWindows = process.platform === 'win32';
     const isLinux = process.platform !== 'win32' && process.platform !== 'darwin';
     const errors: string[] = [];
